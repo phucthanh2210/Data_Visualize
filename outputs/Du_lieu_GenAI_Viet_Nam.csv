@@ -17,9 +17,10 @@ D015,2026,Doanh nghiệp,Không có kế hoạch áp dụng AI,55.9,%,"1.509 t�
 D016,2024,Xu hướng tìm kiếm,Các công cụ AI xuất hiện trong danh sách truy vấn nổi bật,1,tín hiệu,Google Year in Search,Việt Nam,Thứ hạng/tín hiệu,"Danh sách nêu Gemini, Viggle, Character AI, ChatGPT; không có lượng tìm kiếm tuyệt đối",S04
 D017,2025,Xu hướng tìm kiếm,AI là chủ đề tìm kiếm nổi bật,1,tín hiệu,Google Year in Search,Việt Nam,Thứ hạng/tín hiệu,Không phải số lượng truy vấn hay chỉ số Google Trends 0–100,S05
 D018,2025,Chi phí,ChatGPT Plus niêm yết,20,USD/tháng,Gói cá nhân,Giá tham khảo quốc tế,Giá niêm yết,"Thuế, tỷ giá và giá địa phương có thể khác",S06
-D019,2026,Chi phí,Google AI Pro niêm yết,19.99,USD/tháng,Gói cá nhân,Google AI Plans,Giá niêm yết,Giá/khuyến mại Việt Nam có thể khác; kiểm tra trang thanh toán,S07
-D020,2026,Chi phí,Microsoft Copilot trả phí cá nhân,,—,Gói cá nhân,Việt Nam,Chưa xác định,Trang giá địa phương không cho mức giá trích xuất ổn định; xác nhận tại checkout,S08
+D019,2026,Chi phí,Google AI Pro tại Việt Nam,489000,VND/tháng,Gói cá nhân,Việt Nam,Giá niêm yết,Giá công khai khi rà soát 12/12/2026; xác nhận tại trang đăng ký,S07
+D020,2026,Chi phí,Microsoft 365 Personal có Copilot,210000,VND/tháng,Gói cá nhân kèm Microsoft 365,Việt Nam,Giá niêm yết,Gói Microsoft 365 Personal tích hợp Copilot; đây không phải giá Copilot độc lập. Giá rà soát 12/12/2026,S08
 D021,2026,Số người dùng,Số người dùng ChatGPT tại Việt Nam,,người,—,Việt Nam,Chưa công bố,Không tìm thấy MAU/WAU chính thức cấp Việt Nam trong nguồn rà soát; không suy rộng từ tỷ lệ khảo sát,S01
 D022,2026,Số người dùng,Số người dùng Gemini tại Việt Nam,,người,—,Việt Nam,Chưa công bố,Không tìm thấy MAU/WAU chính thức cấp Việt Nam trong nguồn rà soát,S01
 D023,2026,Số người dùng,Số người dùng Copilot tại Việt Nam,,người,—,Việt Nam,Chưa công bố,Không tìm thấy MAU/WAU chính thức cấp Việt Nam trong nguồn rà soát,S08
 D024,2025,Mục đích,Dùng GenAI ít nhất hằng tuần trong công việc,71,%,Người được hỏi tại Việt Nam,Việt Nam,Khảo sát,"Public First; khác mẫu/phương pháp Decision Lab, không so trực tiếp",S09
+D025,2025,Công cụ,Copilot được ưu tiên cho tìm kiếm thông tin,,chưa định lượng,Người tiêu dùng AI được khảo sát,Việt Nam,Định tính,"Decision Lab nêu Copilot được ưu tiên cho tra cứu thông tin nhưng không công bố tỷ lệ riêng cho công cụ này",S02

@@ -3,7 +3,8 @@
 ## Môi trường
 
 - Python 3.10 trở lên
-- `pandas`, `matplotlib`; Jupyter để chạy notebook
+- `pandas`, `matplotlib`, `fastapi`, `uvicorn`; Jupyter để chạy notebook
+- Node.js 20.19+ và npm để chạy dashboard web
 
 ```bash
 python -m venv .venv
@@ -34,3 +35,32 @@ Kết quả được ghi vào `outputs/processed/` và `outputs/figures/`.
 ## Notebook
 
 Mở `notebooks/01_GenAI_Viet_Nam.ipynb` từ thư mục repo và chạy các cell theo thứ tự. Dùng môi trường Python đã cài các gói ở trên.
+
+## Dashboard full stack
+
+Từ thư mục gốc repo, chạy API trong terminal thứ nhất:
+
+```bash
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+Trong terminal thứ hai:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Mở `http://localhost:5173`; API docs ở `http://localhost:8000/docs`. Vite chuyển tiếp các yêu cầu `/api` sang FastAPI.
+
+Để chạy bản build qua FastAPI:
+
+```bash
+cd frontend
+npm run build
+cd ..
+uvicorn backend.app.main:app --port 8000
+```
+
+Sau khi có `frontend/dist`, FastAPI phục vụ giao diện và API trên cùng host.

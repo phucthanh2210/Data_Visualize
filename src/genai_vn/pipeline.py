@@ -105,6 +105,10 @@ def make_figures(data: pd.DataFrame, output_dir: str | Path) -> list[Path]:
     ]
     for topic, title, xlabel, filename in chart_specs:
         frame = data.loc[data["Chủ đề"].eq(topic) & data["Giá trị"].notna()].copy()
+        if topic == "Mục đích":
+            # Keep only the two measures from the same Decision Lab survey.
+            # Public First (D024) uses a different sample and question wording.
+            frame = frame.loc[frame["ID"].isin(["D004", "D005"])]
         if frame.empty:
             continue
         if topic == "Công cụ":

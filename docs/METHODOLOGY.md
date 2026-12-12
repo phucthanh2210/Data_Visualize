@@ -19,7 +19,7 @@ Các chỉ số được ghi từ báo cáo khảo sát/tài liệu nguồn vào
 - Công cụ/mục đích là câu hỏi đa lựa chọn; tổng phần trăm có thể vượt 100%.
 - Khảo sát cá nhân về việc đã dùng AI không đồng nghĩa với triển khai chính thức tại trường học hay doanh nghiệp.
 - Chỉ báo tìm kiếm là tương đối/xếp hạng; không so với phần trăm khảo sát.
-- Giá tham khảo có thể thay đổi theo quốc gia, thuế, tỷ giá và thời điểm.
+- Giá tham khảo được ghi theo thị trường/đơn vị tiền tệ của nguồn và ngày rà soát; giá có thể thay đổi theo thời điểm. Mức Microsoft 365 Personal có Copilot là giá của gói tích hợp, không phải Copilot độc lập.
 
 ## Hạn chế
 

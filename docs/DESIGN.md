@@ -10,6 +10,10 @@ outputs/Nguon_du_lieu.csv ──────────┘                     
                                                notebook / CLI runner
 ```
 
+Dashboard full stack dùng lại cùng pipeline: FastAPI đọc CSV, làm sạch và kiểm định khi nhận yêu cầu; Vite proxy `/api` trong chế độ phát triển, còn bản production được FastAPI phục vụ từ `frontend/dist`.
+
+Dashboard full stack dùng lại cùng pipeline: FastAPI đọc CSV, làm sạch/kiểm định trước khi trả JSON; Vite proxy `/api` trong chế độ phát triển, còn bản production được FastAPI phục vụ từ `frontend/dist`.
+
 ## Thành phần
 
 - `outputs/`: dữ liệu tổng hợp ban đầu, danh mục nguồn và sản phẩm được tái tạo.
@@ -17,6 +21,10 @@ outputs/Nguon_du_lieu.csv ──────────┘                     
 - `scripts/run_pipeline.py`: giao diện dòng lệnh để chạy pipeline từ thư mục repo.
 - `notebooks/`: trình bày câu hỏi, kiểm tra dữ liệu, kết quả và biểu đồ theo thứ tự học tập.
 - `config/project.json`: đường dẫn và chính sách dữ liệu trung tâm.
+- `backend/app/`: API chỉ đọc, kiểm tra bộ dữ liệu khi nhận yêu cầu.
+- `frontend/`: dashboard tương tác, bảng lọc được, nguồn tham khảo và mô tả 7 bước.
+- `backend/app/`: API chỉ đọc, kiểm tra bộ dữ liệu khi khởi động yêu cầu.
+- `frontend/`: dashboard tương tác, bảng lọc được, nguồn tham khảo và mô tả 7 bước.
 - `docs/`: phạm vi nghiên cứu, thiết kế, phương pháp và cách đọc kết quả.
 
 ## Quyết định thiết kế
