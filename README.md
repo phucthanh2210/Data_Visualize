@@ -72,7 +72,7 @@ pip install -e .
 python scripts/run_pipeline.py
 ```
 
-Mở [notebook](notebooks/01_GenAI_Viet_Nam.ipynb) từ Jupyter trong thư mục repo. Xem [SETUP.md](SETUP.md) để biết chi tiết. Pipeline không gọi mạng; nó dùng các tệp nguồn đã lưu trong repo.
+Mở [notebook](notebooks/01_GenAI_Viet_Nam.ipynb) từ Jupyter trong thư mục repo. Trên Kaggle, bật Internet; cell khởi tạo sẽ tự clone nhánh `main` khi `src/` và `outputs/` chưa có. Xem [SETUP.md](SETUP.md) để biết chi tiết. Pipeline không gọi mạng để thu thập dữ liệu; nó dùng các tệp nguồn đã lưu trong repo.
 
 ## Dữ liệu và kết quả
 
