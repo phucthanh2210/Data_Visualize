@@ -1,25 +1,65 @@
 # Phân tích Generative AI tại Việt Nam
 
-Repo lưu bộ dữ liệu đã thu thập, làm sạch và notebook phân tích xu hướng sử dụng AI tạo sinh tại Việt Nam.
+Repo xây dựng quy trình có thể tái chạy để thu thập, làm sạch, phân tích và trực quan hóa các chỉ số công khai về Generative AI tại Việt Nam.
 
-## Quy trình
+## Mục tiêu và câu hỏi
 
-1. **Thu thập:** tổng hợp các chỉ số công khai từ báo cáo khảo sát, Google Year in Search và trang giá dịch vụ; mỗi dòng gắn mã nguồn.
-2. **Làm sạch:** chuẩn hóa trường và kiểu dữ liệu, xử lý trùng lặp/giá trị thiếu, kiểm tra tỷ lệ phần trăm và tính hợp lệ của mã nguồn.
-3. **Phân tích:** mô tả mức độ sử dụng, công cụ, mục đích và mức độ ứng dụng trong giáo dục/doanh nghiệp.
-4. **Trực quan hóa:** tạo biểu đồ cột phù hợp với các số liệu chéo hiện có; không vẽ chuỗi xu hướng khi kỳ/mẫu khảo sát không đồng nhất.
+- Người dùng online và các nhóm khảo sát đã sử dụng AI ở mức nào?
+- Công cụ và mục đích sử dụng nào được các nguồn ghi nhận?
+- Khảo sát giáo dục/doanh nghiệp cho thấy điều gì, và dữ liệu hiện có giới hạn ra sao?
+- Những số liệu nào có thể vẽ biểu đồ mà không đánh đồng mẫu số hoặc giả lập số chưa công bố?
 
-## Tệp chính
+Phạm vi và ngoài phạm vi được mô tả trong [docs/DEFINE.md](docs/DEFINE.md).
 
-- [`notebooks/01_GenAI_Viet_Nam.ipynb`](notebooks/01_GenAI_Viet_Nam.ipynb): notebook quy trình từ kiểm tra dữ liệu đến biểu đồ và xuất bảng sạch.
-- [`outputs/Du_lieu_GenAI_Viet_Nam.csv`](outputs/Du_lieu_GenAI_Viet_Nam.csv): bảng chỉ số tổng hợp.
-- [`outputs/Nguon_du_lieu.csv`](outputs/Nguon_du_lieu.csv): danh mục nguồn và liên kết.
-- [`outputs/Du_lieu_GenAI_Viet_Nam.xlsx`](outputs/Du_lieu_GenAI_Viet_Nam.xlsx): workbook có dữ liệu, nguồn và hướng dẫn đọc.
+## Tracks
 
-## Chạy notebook
+| Track | Thành phần | Kết quả |
+|---|---|---|
+| 1. Thu thập & kiểm tra nguồn | CSV chỉ số, danh mục URL | Mỗi số có ID, mẫu số/phạm vi và mã nguồn |
+| 2. Làm sạch & kiểm định | `src/genai_vn/pipeline.py` | Bảng chuẩn hóa, quality report, kiểm tra tham chiếu |
+| 3. Phân tích & trực quan hóa | Notebook và pipeline | Bảng mô tả, biểu đồ cột, ghi chú giới hạn |
 
-Cần Python 3, Jupyter, `pandas` và `matplotlib`. Mở notebook từ thư mục repo hoặc `notebooks/`, sau đó chạy tuần tự các cell. Notebook xuất `outputs/Du_lieu_GenAI_Viet_Nam_clean.csv`.
+## Kiến trúc
 
-## Giới hạn dữ liệu
+```text
+config/       cấu hình dự án
+docs/         định nghĩa, thiết kế, phương pháp, kết quả
+notebooks/    walkthrough tương tác
+outputs/      dữ liệu, nguồn và sản phẩm tái tạo
+scripts/      CLI pipeline
+src/          mã xử lý dùng lại
+tests/        kiểm tra bất biến dữ liệu
+```
 
-Các nguồn khảo sát có mẫu số và phương pháp khác nhau; số người dùng hoạt động theo từng nền tảng ở Việt Nam chưa có trong nguồn rà soát; khảo sát doanh nghiệp có chỉ số AI nói chung, không riêng GenAI. Xem các ghi chú ngay trong workbook/notebook trước khi so sánh hoặc diễn giải.
+Chi tiết luồng và các quyết định thiết kế nằm ở [docs/DESIGN.md](docs/DESIGN.md); phương pháp làm sạch ở [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
+## Bắt đầu
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .\\.venv\\Scripts\\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pip install -e .
+python scripts/run_pipeline.py
+```
+
+Mở [notebook](notebooks/01_GenAI_Viet_Nam.ipynb) từ Jupyter trong thư mục repo. Xem [SETUP.md](SETUP.md) để biết chi tiết. Pipeline không gọi mạng; nó dùng các tệp nguồn đã lưu trong repo.
+
+## Dữ liệu và kết quả
+
+- [Bảng chỉ số](outputs/Du_lieu_GenAI_Viet_Nam.csv)
+- [Danh mục nguồn](outputs/Nguon_du_lieu.csv)
+- [Workbook Excel](outputs/Du_lieu_GenAI_Viet_Nam.xlsx)
+- [Tóm tắt kết quả và cách diễn giải](docs/RESULTS.md)
+
+Lệnh pipeline tạo bảng sạch và báo cáo chất lượng trong `outputs/processed/`, cùng biểu đồ trong `outputs/figures/`.
+
+## Kiểm tra chất lượng
+
+Các bất biến và cách chạy kiểm tra nằm trong `tests/`. Khi môi trường đã cài `requirements-dev.txt`, có thể chạy `pytest` từ thư mục gốc.
+
+## Giới hạn
+
+Các khảo sát khác mẫu số/phương pháp; một số chỉ số đo AI nói chung thay vì riêng GenAI; MAU/WAU theo từng nền tảng tại Việt Nam chưa có trong nguồn đã rà soát. Không suy rộng số người dùng từ dân số, không coi Year in Search là lượt tìm kiếm tuyệt đối và không dựng xu hướng theo thời gian từ các khảo sát không tương thích.

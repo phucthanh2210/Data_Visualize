@@ -1,0 +1,12 @@
+{
+  "project": "Phân tích xu hướng Generative AI tại Việt Nam",
+  "data_file": "outputs/Du_lieu_GenAI_Viet_Nam.csv",
+  "source_file": "outputs/Nguon_du_lieu.csv",
+  "id_column": "ID",
+  "source_id_column": "Nguồn_ID",
+  "year_column": "Năm",
+  "value_column": "Giá trị",
+  "unit_column": "Đơn vị",
+  "missing_value_policy": "Keep unknown values as NA; never impute an unpublished count.",
+  "comparison_policy": "Do not compare survey percentages across different populations, samples, or methods as a time series."
+}
