@@ -34,7 +34,19 @@ Kết quả được ghi vào `outputs/processed/` và `outputs/figures/`.
 
 ## Notebook
 
-Mở `notebooks/01_GenAI_Viet_Nam.ipynb` từ thư mục repo và chạy các cell theo thứ tự. Dùng môi trường Python đã cài các gói ở trên.
+### Máy cá nhân / VS Code
+
+Mở thư mục gốc repo trong VS Code, chọn kernel của `.venv`, rồi mở `notebooks/01_GenAI_Viet_Nam.ipynb` và chạy cell theo thứ tự. Cell đầu dò đường dẫn repo từ thư mục hiện hành lên trên; `pip install -r requirements.txt` cài các gói cần thiết.
+
+Nếu notebook nằm ngoài repo hoặc kernel có thư mục làm việc khác, đặt biến môi trường trước khi khởi chạy kernel:
+
+```powershell
+$env:GENAI_VN_PROJECT_ROOT = "C:\duong-dan\toi\Data_Visualize"
+```
+
+### Kaggle
+
+Nhập notebook mới nhất từ GitHub, bật **Settings → Internet**, rồi chạy cell đầu. Cell này tìm repo trong Input dataset trước; nếu chưa có, nó clone nhánh `main` vào `/kaggle/working/Data_Visualize`. Không cần đính kèm repo thủ công khi Kaggle Internet hoạt động. Nếu không bật được Internet, hãy đính kèm repo đầy đủ (gồm `src/` và `outputs/`) thành Input dataset.
 
 ## Dashboard full stack
 
