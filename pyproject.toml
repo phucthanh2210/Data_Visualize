@@ -7,7 +7,7 @@ name = "genai-vietnam-data-visualization"
 version = "0.1.0"
 description = "Reproducible data collection, cleaning, analysis, and visualization for GenAI in Vietnam."
 requires-python = ">=3.10"
-dependencies = ["pandas>=2.0", "matplotlib>=3.7"]
+dependencies = ["pandas>=2.0", "matplotlib>=3.7", "fastapi>=0.115", "uvicorn[standard]>=0.30", "openpyxl>=3.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

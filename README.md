@@ -19,6 +19,31 @@ Phạm vi và ngoài phạm vi được mô tả trong [docs/DEFINE.md](docs/DEF
 | 2. Làm sạch & kiểm định | `src/genai_vn/pipeline.py` | Bảng chuẩn hóa, quality report, kiểm tra tham chiếu |
 | 3. Phân tích & trực quan hóa | Notebook và pipeline | Bảng mô tả, biểu đồ cột, ghi chú giới hạn |
 
+## Ứng dụng full stack
+
+Repo có dashboard React/Vite, API FastAPI đọc cùng bộ CSV đã kiểm định và notebook phân tích. Frontend có các trang tổng quan, quy trình 7 bước, bảng dữ liệu có bộ lọc và danh mục nguồn. API cung cấp `/api/health`, `/api/dashboard`, `/api/sources` và tài liệu tương tác tại `/docs`.
+
+### Chạy trong VS Code
+
+1. Tạo và kích hoạt môi trường Python theo phần **Bắt đầu** bên dưới; cài dependency bằng `pip install -r requirements.txt`.
+2. Mở terminal thứ nhất tại thư mục gốc repo và chạy API:
+
+   ```bash
+   uvicorn backend.app.main:app --reload --port 8000
+   ```
+
+3. Mở terminal thứ hai, cài và chạy frontend:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+4. Mở URL Vite hiện trong terminal (thường là `http://localhost:5173`). API docs ở `http://localhost:8000/docs`.
+
+Vite chuyển tiếp `/api` sang backend khi chạy phát triển. Để chạy bản đóng gói, dùng `npm run build` trong `frontend/`, sau đó khởi động FastAPI; backend tự phục vụ `frontend/dist` nếu thư mục build tồn tại.
+
 ## Kiến trúc
 
 ```text
@@ -29,6 +54,8 @@ outputs/      dữ liệu, nguồn và sản phẩm tái tạo
 scripts/      CLI pipeline
 src/          mã xử lý dùng lại
 tests/        kiểm tra bất biến dữ liệu
+backend/     REST API và adapter dữ liệu
+frontend/    dashboard React + TypeScript
 ```
 
 Chi tiết luồng và các quyết định thiết kế nằm ở [docs/DESIGN.md](docs/DESIGN.md); phương pháp làm sạch ở [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
@@ -37,7 +64,7 @@ Chi tiết luồng và các quyết định thiết kế nằm ở [docs/DESIGN.
 
 ```bash
 python -m venv .venv
-# Windows PowerShell: .\\.venv\\Scripts\\Activate.ps1
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
@@ -45,7 +72,7 @@ pip install -e .
 python scripts/run_pipeline.py
 ```
 
-Mở [notebook](notebooks/01_GenAI_Viet_Nam.ipynb) từ Jupyter trong thư mục repo. Xem [SETUP.md](SETUP.md) để biết chi tiết. Pipeline không gọi mạng; nó dùng các tệp nguồn đã lưu trong repo.
+Mở [notebook](notebooks/01_GenAI_Viet_Nam.ipynb) trong VS Code/Jupyter với thư mục repo làm workspace; cell đầu tự tìm repo từ thư mục hiện hành. Nếu chạy notebook riêng bên ngoài repo, đặt `GENAI_VN_PROJECT_ROOT` trỏ tới thư mục gốc. Trên Kaggle, bật Internet; cell khởi tạo sẽ tự clone nhánh `main` khi chưa có mã nguồn hoặc Input repo. Xem [SETUP.md](SETUP.md) để biết chi tiết. Pipeline không gọi mạng để thu thập dữ liệu; nó dùng các tệp nguồn đã lưu trong repo.
 
 ## Dữ liệu và kết quả
 
